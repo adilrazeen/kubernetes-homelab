@@ -1,0 +1,7 @@
+namespace/will-be-done created
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: will-be-done
+spec: {}
+status: {}

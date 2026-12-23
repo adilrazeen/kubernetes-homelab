@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: will-be-done
+  name: will-be-done
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: will-be-done
+  template:
+    metadata:
+      labels:
+        app: will-be-done
+    spec:
+      containers:
+      - image: ghcr.io/will-be-done/will-be-done:latest
+        name: will-be-done
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+          - mountPath: /var/lib/will-be-done
+            name: will-be-done-data
+      volumes:
+        - name: will-be-done-data
+        persistentVolumeClaim:
+          claimName: will-be-done-data
